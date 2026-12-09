@@ -1,0 +1,19 @@
+IZee Graduation Day 2026 - Invitation Landing Page
+===================================================
+
+RUN ON LOCALHOST
+  Double-click start-localhost.bat  ->  opens http://localhost:5500
+  (or open the folder in VS Code and use "Live Server", or just double-click index.html)
+
+FILES
+  index.html        page structure + all copy
+  css/style.css     design system (colours, type, layouts, desktop + mobile)
+  js/main.js        seal opening, tassel reveal, countdown, add-to-calendar, particles
+
+ADD THESE TWO IMAGES (optional, page works without them)
+  assets/izee-logo.png    official IZee logo (transparent PNG, ~160px tall). Replaces the text wordmark.
+  assets/chief-guest.jpg  approved portrait of the chief guest (portrait 4:5). Replaces the "BB" monogram.
+
+TO CONFIRM WITH CLIENT
+  Event start time was not provided. Countdown runs to 17 Dec 2026, 00:00 IST and
+  "Add to Calendar" creates an all-day event. Change TARGET in js/main.js once the time is known.
