@@ -890,13 +890,25 @@ body::after {
 /* Cormorant defaults to old-style figures — use lining numerals so dates sit on the line */
 body, .date__num, .cert__year, .unit b, .door__art::after { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
 
-/* Mobile: all three words visible together, stacked — no horizontal scroll */
+/* Mobile: the three words as a compact, centred credo under the certificate */
 @media (max-width: 767px) {
+  .invite__grid { gap: 48px; }
   .virtues {
-    flex-direction: column; overflow: visible; scroll-snap-type: none;
-    margin: 0; padding: 0 4px; gap: 2px; align-items: flex-start;
+    flex-direction: column; align-items: center; text-align: center;
+    overflow: visible; scroll-snap-type: none; margin: 0; padding: 0; gap: 0;
   }
-  .virtue { font-size: 16vw; flex: initial; gap: 10px; line-height: 1.05; }
-  .virtue:nth-child(2) { padding-left: 12vw; }
-  .virtue sup { font-size: 12px; min-width: 22px; padding-top: .85em; }
+  .virtue {
+    flex-direction: column; align-items: center; gap: 2px;
+    font-size: clamp(36px, 9.6vw, 50px); line-height: 1.1; flex: initial;
+  }
+  .virtue:nth-child(2) { padding-left: 0; }
+  .virtue sup {
+    font-size: 11px; letter-spacing: .24em; min-width: 0; padding: 0; line-height: 1;
+    color: var(--gold-dk);
+  }
+  .virtue + .virtue::before {
+    content: ""; display: block; width: 36px; height: 1px; margin: 14px auto 12px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
 }
+@media (max-width: 767px) { .invite { padding-bottom: 64px; } }
