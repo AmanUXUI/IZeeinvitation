@@ -889,3 +889,14 @@ body::after {
 
 /* Cormorant defaults to old-style figures — use lining numerals so dates sit on the line */
 body, .date__num, .cert__year, .unit b, .door__art::after { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+
+/* Mobile: all three words visible together, stacked — no horizontal scroll */
+@media (max-width: 767px) {
+  .virtues {
+    flex-direction: column; overflow: visible; scroll-snap-type: none;
+    margin: 0; padding: 0 4px; gap: 2px; align-items: flex-start;
+  }
+  .virtue { font-size: 16vw; flex: initial; gap: 10px; line-height: 1.05; }
+  .virtue:nth-child(2) { padding-left: 12vw; }
+  .virtue sup { font-size: 12px; min-width: 22px; padding-top: .85em; }
+}
