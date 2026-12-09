@@ -234,21 +234,19 @@ body::after {
   animation: ping 2.4s var(--ease) infinite;
 }
 @keyframes ping { 0% { transform: scale(.85); opacity: .9; } 100% { transform: scale(1.35); opacity: 0; } }
-.seal__ribbon {
-  position: absolute; top: 62%; width: 22px; height: 92px; z-index: -1;
-  background: linear-gradient(180deg, var(--gold-lt), var(--gold) 40%, var(--gold-dk));
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%);
+.seal__ribbons {
+  position: absolute; left: 0; top: 50%; width: 100%; height: auto; z-index: 0;
   transition: transform 1s var(--ease), opacity .8s;
 }
-.seal__ribbon--l { left: 30%; transform: rotate(14deg); transform-origin: top; }
-.seal__ribbon--r { right: 30%; transform: rotate(-14deg); transform-origin: top; }
+.seal__half { z-index: 1; }
+.seal__ring { z-index: 2; pointer-events: none; }
 .seal:hover .seal__half--l { transform: translateX(-2px) rotate(-2deg); }
 .seal:hover .seal__half--r { transform: translateX(2px) rotate(2deg); }
 .opening.is-opening .seal { animation: none; }
 .opening.is-opening .seal__ring { display: none; }
 .opening.is-opening .seal__half--l { transform: translate(-70px, 40px) rotate(-38deg); opacity: 0; }
 .opening.is-opening .seal__half--r { transform: translate(70px, 40px) rotate(38deg); opacity: 0; }
-.opening.is-opening .seal__ribbon { transform: translateY(120px) rotate(0); opacity: 0; }
+.opening.is-opening .seal__ribbons { transform: translateY(120px); opacity: 0; }
 
 /* Particle canvas */
 .flecks { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 95; }
