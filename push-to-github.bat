@@ -5,7 +5,7 @@ where git >nul 2>nul || (echo Git is not installed. Download it from https://git
 
 if not exist ".git" git init
 git add .
-git commit -m "IZee Graduation Day 2026 invitation landing page"
+git commit -m "Update IZee Graduation invite"
 git branch -M main
 git remote remove origin >nul 2>nul
 git remote add origin https://github.com/AmanUXUI/IZeeinvitation.git
