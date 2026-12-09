@@ -915,3 +915,6 @@ body, .date__num, .cert__year, .unit b, .door__art::after { font-variant-numeric
 .guest__name span, .countdown__title span, .closing__title span { text-transform: none; letter-spacing: -.005em; }
 .guest__name span { font-size: clamp(68px, 9.2vw, 152px); line-height: .95; }
 @media (max-width: 767px) { .guest__name span { font-size: 15.5vw; } }
+
+/* No italics anywhere — client preference */
+*, *::before, *::after, em, i, cite { font-style: normal !important; }
