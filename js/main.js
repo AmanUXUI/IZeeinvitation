@@ -304,18 +304,21 @@
   const IMG_NAME = 'IZee-MBA-Graduation-Day-2026-Invitation.jpg';
   const pageUrl = /^https?:/.test(location.protocol) ? location.origin + location.pathname : SITE_URL + '/';
   const WA_MESSAGE = [
-    '🎓 *You are cordially invited!*',
+    '🎓 *MBA Graduation Day 2026*',
+    'IZee Business School',
     '',
-    'IZee Family cordially invites you to *MBA Graduation Day 2026*, celebrating the achievements of the MBA Class of 2026 — a milestone of dedication, growth and achievement.',
+    'With great joy, the IZee Family invites you to celebrate the MBA Class of 2026 — a milestone of dedication, growth and achievement.',
     '',
-    '📅 *Thursday, 17 December 2026*',
-    '📍 IZee Business School, South Campus, Jigani, Bengaluru',
-    '🌟 Chief Guest: *Bhaichung Bhutia*',
+    '📅 Thursday, 17 December 2026',
+    '📍 South Campus, Jigani, Bengaluru',
+    '🌟 Chief Guest: Bhaichung Bhutia',
     '',
-    'Your presence. Our honour.',
-    '— Team IZee',
+    'Your presence will make the day truly special.',
     '',
-    '✨ View the digital invitation: ' + pageUrl,
+    'Warm regards,',
+    '*Team IZee*',
+    '',
+    '🔗 ' + pageUrl,
   ].join('\n');
 
   const toastEl = $('#toast');
