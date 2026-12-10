@@ -8,6 +8,14 @@
   <meta name="theme-color" content="#3A0A0C" />
   <meta property="og:title" content="IZee MBA Graduation Day 2026 · You're Invited" />
   <meta property="og:description" content="Celebrating the achievements of the MBA Class of 2026. Thursday, 17 December 2026." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://izee-invitation.vercel.app/" />
+  <meta property="og:image" content="https://izee-invitation.vercel.app/assets/og-invite.jpg" />
+  <meta property="og:image:width" content="600" />
+  <meta property="og:image:height" content="750" />
+  <meta property="og:image:alt" content="IZee MBA Graduation Day 2026 invitation" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://izee-invitation.vercel.app/assets/og-invite.jpg" />
   <link rel="preload" href="assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/style.css" />
 </head>
@@ -42,6 +50,9 @@
       <path d="M14 21v11c0 4 8 8 18 8s18-4 18-8V21L32 28Z" fill="currentColor" opacity=".82"/>
       <path d="M32 16 52 22v14" fill="none" stroke="#ECD59A" stroke-width="1.6"/>
       <path d="M50 36h4l-1 9h-2z" fill="#ECD59A"/>
+    </symbol>
+    <symbol id="wa" viewBox="0 0 32 32">
+      <path fill="currentColor" d="M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.29.6 4.53 1.74 6.5L3 29l6.68-1.75A12.96 12.96 0 0 0 16.04 29C23.2 29 29 23.18 29 16S23.2 3 16.04 3Zm0 23.8c-2 0-3.95-.54-5.65-1.55l-.4-.24-3.96 1.04 1.06-3.86-.26-.4A10.77 10.77 0 0 1 5.2 16c0-5.97 4.86-10.83 10.84-10.83 5.97 0 10.8 4.86 10.8 10.83 0 5.98-4.83 10.8-10.8 10.8Zm5.94-8.1c-.33-.16-1.93-.95-2.23-1.06-.3-.11-.52-.16-.73.16-.22.33-.84 1.06-1.03 1.28-.19.22-.38.24-.7.08-.33-.16-1.38-.51-2.62-1.62-.97-.86-1.62-1.93-1.81-2.25-.19-.33-.02-.5.14-.66.15-.15.33-.38.49-.57.16-.19.22-.33.33-.54.11-.22.05-.41-.03-.57-.08-.16-.73-1.76-1-2.41-.26-.63-.53-.55-.73-.56h-.62c-.22 0-.57.08-.87.41-.3.33-1.14 1.11-1.14 2.71s1.17 3.15 1.33 3.36c.16.22 2.3 3.5 5.56 4.91.78.34 1.38.54 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.93-.79 2.2-1.55.27-.76.27-1.41.19-1.55-.08-.14-.3-.22-.62-.38Z"/>
     </symbol>
     <symbol id="pin" viewBox="0 0 24 24">
       <path d="M12 22s7-7.1 7-12.2A7 7 0 0 0 5 9.8C5 14.9 12 22 12 22Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
@@ -206,12 +217,14 @@
             <i aria-hidden="true">:</i>
             <div class="unit"><b data-unit="s">00</b><span>Seconds</span></div>
           </div>
+          <div class="actions">
           <div class="cal">
             <button class="btn btn--gold" id="calBtn" aria-haspopup="true" aria-expanded="false">Add to Calendar</button>
             <div class="cal__menu" id="calMenu" role="menu" hidden>
               <a role="menuitem" id="gcal" target="_blank" rel="noopener">Google Calendar</a>
               <button role="menuitem" id="ics">Apple / Outlook (.ics)</button>
             </div>
+          </div>
           </div>
         </div>
       </div>
@@ -255,6 +268,10 @@
           <em>Our Honour.</em>
         </h2>
         <p class="closing__msg" data-reveal style="--d:.15s">We look forward to celebrating<br />this special milestone with you.</p>
+        <div class="share-block" data-reveal style="--d:.22s">
+          <button class="btn btn--wa btn--wa-lg" data-share-wa><svg aria-hidden="true"><use href="#wa"/></svg>Share the Invitation on WhatsApp</button>
+          <a class="share-block__dl" href="assets/izee-mba-graduation-invite.jpg" download="IZee-MBA-Graduation-Day-2026-Invitation.jpg">Download HD invitation</a>
+        </div>
         <div class="signoff" data-reveal style="--d:.3s">
           <span class="rule rule--light" aria-hidden="true"></span>
           <p class="signoff__team">Team <span class="brand">IZee</span></p>
@@ -267,6 +284,8 @@
       </footer>
     </section>
   </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/main.js"></script>
 </body>

@@ -17,3 +17,12 @@ ADD THESE TWO IMAGES (optional, page works without them)
 TO CONFIRM WITH CLIENT
   Event start time was not provided. Countdown runs to 17 Dec 2026, 00:00 IST and
   "Add to Calendar" creates an all-day event. Change TARGET in js/main.js once the time is known.
+
+WHATSAPP SHARE
+  Button: in the closing section only (above the footer).
+  - On phones it opens the share sheet with the HD invitation image + message together -> choose WhatsApp.
+  - On desktop it opens WhatsApp Web with the message + page link (the link shows the invitation as preview);
+    "Download HD invitation" lets them attach the image too.
+  Files: assets/izee-mba-graduation-invite.jpg (HD creative), assets/og-invite.jpg (link preview).
+  Message text: edit WA_MESSAGE in js/main.js.
+  Live URL: if the site moves to another domain, update SITE_URL in js/main.js and the og:url / og:image tags in index.html.

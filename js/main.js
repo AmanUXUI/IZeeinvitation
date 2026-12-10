@@ -291,4 +291,69 @@
       toss.appendChild(s);
     }
   }
+
+  /* ------------------------------------------------------------------
+     WhatsApp share: HD invitation image + message in one action.
+     - Phones (Android / iPhone): native share sheet with the image file
+       and the message together → pick WhatsApp.
+     - Desktop / unsupported browsers: WhatsApp with the message + page
+       link; the link preview shows the invitation creative (og:image).
+  ------------------------------------------------------------------ */
+  const SITE_URL = 'https://izee-invitation.vercel.app'; // update if the live domain changes
+  const IMG_URL = 'assets/izee-mba-graduation-invite.jpg';
+  const IMG_NAME = 'IZee-MBA-Graduation-Day-2026-Invitation.jpg';
+  const pageUrl = /^https?:/.test(location.protocol) ? location.origin + location.pathname : SITE_URL + '/';
+  const WA_MESSAGE = [
+    '🎓 *You are cordially invited!*',
+    '',
+    'IZee Family cordially invites you to *MBA Graduation Day 2026*, celebrating the achievements of the MBA Class of 2026 — a milestone of dedication, growth and achievement.',
+    '',
+    '📅 *Thursday, 17 December 2026*',
+    '📍 IZee Business School, South Campus, Jigani, Bengaluru',
+    '🌟 Chief Guest: *Bhaichung Bhutia*',
+    '',
+    'Your presence. Our honour.',
+    '— Team IZee',
+    '',
+    '✨ View the digital invitation: ' + pageUrl,
+  ].join('\n');
+
+  const toastEl = $('#toast');
+  let toastT;
+  function toast(msg, ms = 3800) {
+    toastEl.textContent = msg; toastEl.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), ms);
+  }
+
+  // Pre-load the image so the share sheet opens instantly inside the tap (required by Safari)
+  let inviteFile = null;
+  if (navigator.canShare && /^https?:/.test(location.protocol)) {
+    fetch(IMG_URL).then((r) => r.ok ? r.blob() : null).then((b) => {
+      if (b) inviteFile = new File([b], IMG_NAME, { type: 'image/jpeg' });
+    }).catch(() => {});
+  }
+  const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isMobile = matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad/i.test(navigator.userAgent);
+
+  function openWhatsAppText() {
+    const url = (isMobile ? 'https://api.whatsapp.com/send?text=' : 'https://web.whatsapp.com/send?text=') + encodeURIComponent(WA_MESSAGE);
+    window.open(url, '_blank', 'noopener');
+  }
+
+  async function shareInvite() {
+    if (inviteFile && navigator.canShare && navigator.canShare({ files: [inviteFile] })) {
+      // WhatsApp on iPhone sometimes drops the caption when an image is shared — keep it on the clipboard as a backup.
+      if (isIOS && navigator.clipboard) { try { await navigator.clipboard.writeText(WA_MESSAGE); } catch (e) {} }
+      try {
+        await navigator.share({ files: [inviteFile], text: WA_MESSAGE, title: 'IZee MBA Graduation Day 2026' });
+        if (isIOS) toast('If the message is missing in WhatsApp, just paste it — it is copied for you.');
+        return;
+      } catch (e) {
+        if (e && e.name === 'AbortError') return; // user closed the share sheet
+      }
+    }
+    openWhatsAppText();
+    if (!isMobile) toast('WhatsApp opened with the invitation message and link. Use “Download HD invitation” to attach the image too.', 5200);
+  }
+  $$('[data-share-wa]').forEach((b) => b.addEventListener('click', shareInvite));
 })();
