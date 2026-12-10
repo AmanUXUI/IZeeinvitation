@@ -918,3 +918,6 @@ body, .date__num, .cert__year, .unit b, .door__art::after { font-variant-numeric
 
 /* No italics anywhere — client preference */
 *, *::before, *::after, em, i, cite { font-style: normal !important; }
+
+/* Brand name always set as "IZee", even inside uppercase labels */
+.brand { text-transform: none; }
