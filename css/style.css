@@ -921,3 +921,11 @@ body, .date__num, .cert__year, .unit b, .door__art::after { font-variant-numeric
 
 /* Brand name always set as "IZee", even inside uppercase labels */
 .brand { text-transform: none; }
+
+/* "MBA / Graduation Day / 2026" stacked title in the certificate */
+.cert__title .foil { white-space: normal; line-height: 1.04; }
+.nowrap { white-space: nowrap; }
+@media (min-width: 768px) {
+  .cert__title .foil { font-size: clamp(36px, 3.3vw, 50px); }
+  .countdown__panel .eyebrow { letter-spacing: .14em; }
+}

@@ -1,4 +1,4 @@
-IZee Graduation Day 2026 - Invitation Landing Page
+IZee MBA Graduation Day 2026 - Invitation Landing Page
 ===================================================
 
 RUN ON LOCALHOST

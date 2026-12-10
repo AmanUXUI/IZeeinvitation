@@ -1,4 +1,4 @@
-/* IZee Graduation Day 2026 — interactions */
+/* IZee MBA Graduation Day 2026 — interactions */
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
@@ -238,8 +238,8 @@
 
   /* Add to calendar (all-day event) */
   const EVT = {
-    title: 'IZee Graduation Day 2026',
-    details: 'IZee Family cordially invites you to Graduation Day 2026, celebrating the achievements of the MBA Class of 2026.',
+    title: 'IZee MBA Graduation Day 2026',
+    details: 'IZee Family cordially invites you to MBA Graduation Day 2026, celebrating the achievements of the MBA Class of 2026.',
     location: 'IZee Business School, South Campus, Jigani, Bengaluru',
   };
   $('#gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
@@ -249,7 +249,7 @@
     + '&location=' + encodeURIComponent(EVT.location);
   $('#ics').addEventListener('click', () => {
     const ics = [
-      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//IZee Business School//Graduation Day 2026//EN', 'CALSCALE:GREGORIAN',
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//IZee Business School//MBA Graduation Day 2026//EN', 'CALSCALE:GREGORIAN',
       'BEGIN:VEVENT', 'UID:izee-graduation-2026@izee', 'DTSTAMP:20261209T000000Z',
       'DTSTART;VALUE=DATE:20261217', 'DTEND;VALUE=DATE:20261218',
       'SUMMARY:' + EVT.title, 'DESCRIPTION:' + EVT.details.replace(/,/g, '\\,'), 'LOCATION:' + EVT.location.replace(/,/g, '\\,'),
@@ -257,7 +257,7 @@
     ].join('\r\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
-    a.download = 'IZee-Graduation-Day-2026.ics';
+    a.download = 'IZee-MBA-Graduation-Day-2026.ics';
     document.body.appendChild(a); a.click(); a.remove();
     closeMenu();
   });
