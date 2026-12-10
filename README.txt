@@ -26,3 +26,7 @@ WHATSAPP SHARE
   Files: assets/izee-mba-graduation-invite.jpg (HD creative), assets/og-invite.jpg (link preview).
   Message text: edit WA_MESSAGE in js/main.js.
   Live URL: if the site moves to another domain, update SITE_URL in js/main.js and the og:url / og:image tags in index.html.
+
+BACKGROUND MUSIC
+  assets/audio/graduation-theme.mp3 - original score composed for this page (no third-party music, no licence needed).
+  Starts softly when the seal is tapped; "Music" button in the top bar pauses/plays. Volume: MUSIC_VOL in js/main.js.

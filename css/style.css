@@ -986,3 +986,31 @@ body:not(.is-locked) .wa-fab { opacity: 1; transform: none; pointer-events: auto
   .toast { bottom: 80px; }
 }
 @media (max-width: 1100px) { .actions .cal { align-self: auto; } }
+
+/* ==========================================================================
+   BACKGROUND MUSIC TOGGLE
+   ========================================================================== */
+.topbar__right { display: flex; align-items: center; gap: 18px; }
+.sound {
+  display: inline-flex; align-items: center; gap: 9px;
+  height: 36px; padding: 0 14px 0 12px; border-radius: 999px;
+  border: 1px solid rgba(201, 164, 92, .55);
+  background: rgba(251, 244, 230, .55); color: var(--ink);
+  font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+  transition: background .3s, color .3s, border-color .3s;
+}
+.sound[hidden] { display: none; }
+.topbar.on-dark .sound { background: rgba(18, 12, 11, .45); color: var(--ivory); }
+.sound:hover { border-color: var(--gold); }
+.sound__bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+.sound__bars i { width: 2.5px; height: 4px; border-radius: 2px; background: var(--gold); transition: height .3s; }
+.sound[aria-pressed="true"] .sound__bars i { animation: eq 1s ease-in-out infinite; }
+.sound[aria-pressed="true"] .sound__bars i:nth-child(2) { animation-delay: -.3s; }
+.sound[aria-pressed="true"] .sound__bars i:nth-child(3) { animation-delay: -.55s; }
+.sound[aria-pressed="true"] .sound__bars i:nth-child(4) { animation-delay: -.8s; }
+@keyframes eq { 0%, 100% { height: 4px; } 50% { height: 14px; } }
+@media (max-width: 767px) {
+  .topbar__right { gap: 10px; }
+  .sound { height: 34px; padding: 0 11px; }
+  .sound__label { display: none; }
+}

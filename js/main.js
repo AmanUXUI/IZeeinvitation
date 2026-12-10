@@ -129,6 +129,7 @@
   let opened = false;
   function openInvite() {
     if (opened) return; opened = true;
+    if (!musicStarted) startMusic();
     const r = seal.getBoundingClientRect();
     opening.classList.add('is-opening');
     if (navigator.vibrate) navigator.vibrate(30);
@@ -359,4 +360,64 @@
     if (!isMobile) toast('WhatsApp opened with the invitation message and link. Use “Download HD invitation” to attach the image too.', 5200);
   }
   $$('[data-share-wa]').forEach((b) => b.addEventListener('click', shareInvite));
+
+  /* ------------------------------------------------------------------
+     Background music (original score, assets/audio/graduation-theme.mp3)
+     Starts softly when the seal is broken (a user tap, so browsers allow it).
+     Web Audio for a gap-free loop; <audio> fallback.
+  ------------------------------------------------------------------ */
+  const MUSIC_URL = 'assets/audio/graduation-theme.mp3';
+  const MUSIC_VOL = 0.5;
+  const soundBtn = $('#soundBtn');
+  let actx = null, gainNode = null, musicStarted = false, musicOn = false, audioEl = null;
+
+  function setBtn() {
+    soundBtn.hidden = false;
+    soundBtn.setAttribute('aria-pressed', String(musicOn));
+    soundBtn.setAttribute('aria-label', musicOn ? 'Pause background music' : 'Play background music');
+  }
+  function useAudioEl() {
+    if (!audioEl) { audioEl = new Audio(MUSIC_URL); audioEl.loop = true; audioEl.volume = MUSIC_VOL; }
+    audioEl.play().catch(() => { musicOn = false; setBtn(); });
+  }
+  function startMusic() {
+    musicOn = true; setBtn();
+    if (musicStarted) return resumeMusic();
+    musicStarted = true;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC || !/^https?:/.test(location.protocol)) return useAudioEl();
+    try {
+      actx = new AC();
+      gainNode = actx.createGain(); gainNode.gain.value = 0; gainNode.connect(actx.destination);
+      fetch(MUSIC_URL).then((r) => r.arrayBuffer()).then((ab) => new Promise((res, rej) => actx.decodeAudioData(ab, res, rej)))
+        .then((buf) => {
+          const src = actx.createBufferSource(); src.buffer = buf; src.loop = true; src.connect(gainNode); src.start();
+          if (musicOn) fadeTo(MUSIC_VOL, 2.5); else actx.suspend();
+        }).catch(() => { actx = null; if (musicOn) useAudioEl(); });
+    } catch (e) { actx = null; useAudioEl(); }
+  }
+  function fadeTo(v, secs) {
+    if (!gainNode) return;
+    const t = actx.currentTime;
+    gainNode.gain.cancelScheduledValues(t);
+    gainNode.gain.setValueAtTime(gainNode.gain.value, t);
+    gainNode.gain.linearRampToValueAtTime(v, t + secs);
+  }
+  function resumeMusic() {
+    if (actx) { actx.resume(); fadeTo(MUSIC_VOL, 1.2); } else if (audioEl) audioEl.play().catch(() => {});
+  }
+  function pauseMusic() {
+    if (actx) { fadeTo(0, .5); setTimeout(() => { if (!musicOn && actx) actx.suspend(); }, 550); }
+    else if (audioEl) audioEl.pause();
+  }
+  soundBtn.addEventListener('click', () => {
+    musicOn = !musicOn; setBtn();
+    if (musicOn) startMusic(); else pauseMusic();
+  });
+  if (opened) setBtn(); // deep link: show the button, music waits for a tap
+  document.addEventListener('visibilitychange', () => {
+    if (!musicStarted || !musicOn) return;
+    if (document.hidden) { if (actx) actx.suspend(); else if (audioEl) audioEl.pause(); }
+    else resumeMusic();
+  });
 })();
