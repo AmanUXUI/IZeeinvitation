@@ -1039,3 +1039,7 @@ body:not(.is-locked) .wa-fab { opacity: 1; transform: none; pointer-events: auto
 @keyframes nudge { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
 @media (max-width: 380px) { .cert__body { font-size: 18.5px; } .cert__frame { padding-left: 16px; padding-right: 16px; } }
 @media (max-width: 767px) { .cert__frame { padding-bottom: 168px; } .cert__rosette { bottom: 44px; } }
+
+/* Rosette stamp removed — tighten certificate bottom */
+.cert__frame { padding-bottom: clamp(56px, 5vw, 72px); }
+@media (max-width: 767px) { .cert__frame { padding-bottom: 72px; } }
