@@ -1014,3 +1014,5 @@ body:not(.is-locked) .wa-fab { opacity: 1; transform: none; pointer-events: auto
   .sound { height: 34px; padding: 0 11px; }
   .sound__label { display: none; }
 }
+
+.marquee__track { animation-duration: 46s; }
